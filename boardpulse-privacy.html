@@ -52,11 +52,11 @@
   </ul>
   <p>Core gameplay features—and unlocked BoardPulse Pro features—work offline without an internet connection.</p>
 
-  <h2>2. Diagnostics, Event Collection &amp; Remote Configuration (Google Firebase)</h2>
-  <p>When your device has network connectivity, BoardPulse uses Google Firebase SDKs to diagnose crashes, understand feature usage, and fetch updated support contact configuration:</p>
+  <h2>2. Diagnostics, Optional Usage Analytics &amp; Remote Configuration (Google Firebase)</h2>
+  <p>When your device has network connectivity, BoardPulse uses Google Firebase SDKs to diagnose crashes, optionally understand feature usage, and fetch updated support contact configuration:</p>
   <ul>
-    <li><strong>Firebase Crashlytics:</strong> Collects crash logs, stack traces, non-fatal technical error reports, device/OS metadata, SDK crash/installation identifiers, and app state values (<code>is_pro</code> status and selected app language) to help diagnose stability issues.</li>
-    <li><strong>Firebase Analytics:</strong> Collects app interaction events (such as tab navigation, paywall views, Pro purchase or restore completion, theme or language changes, and support link taps) along with app properties (<code>is_pro</code> and <code>app_language</code>) and SDK-generated app-instance/device identifiers. We review these events in Firebase as aggregated usage reports. Player names, match histories, scores, and game moves are not sent to Firebase Analytics.</li>
+    <li><strong>Firebase Crashlytics:</strong> Collects crash logs, stack traces, non-fatal technical error reports, device/OS metadata, SDK crash/installation identifiers, and app state values (<code>is_pro</code> status and selected app language) to help diagnose stability issues. You can turn this off at any time in <strong>Settings &rarr; About &amp; Legal &rarr; Share Crash Diagnostics</strong>.</li>
+    <li><strong>Firebase Analytics (Optional, Off by Default):</strong> Usage analytics is disabled by default on launch and does not collect events unless you opt in via <strong>Settings &rarr; About &amp; Legal &rarr; Share Usage Analytics</strong>. When enabled, it collects app interaction events (such as tab navigation, paywall views, Pro purchase or restore completion, language changes, and support link taps) along with app properties (<code>is_pro</code> and <code>app_language</code>) and SDK-generated app-instance/device identifiers, which we review in Firebase as aggregated usage reports. Player names, match histories, scores, and game moves are not sent to Firebase Analytics. You can revoke this choice at any time in Settings without affecting gameplay or BoardPulse Pro access.</li>
     <li><strong>Firebase Remote Config &amp; Installations:</strong> Uses an SDK-generated Firebase Installation ID to check for updated operational configuration (such as the support email address).</li>
   </ul>
   <p>BoardPulse does not include user accounts or sign-in, and we do not attach your name, email address, or gameplay records to Firebase events or crash reports. Google processes Firebase SDK data as our service provider under its own terms and privacy documentation: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Privacy and Security in Firebase</a>.</p>
@@ -74,7 +74,7 @@
   <ul>
     <li><strong>Local gameplay data:</strong> You can delete saved matches inside the app or remove all locally stored data by uninstalling BoardPulse.</li>
     <li><strong>Support emails:</strong> You may request deletion of prior support emails by writing to <a href="mailto:tanriverdiyasin@gmail.com">tanriverdiyasin@gmail.com</a>.</li>
-    <li><strong>Firebase diagnostics &amp; analytics:</strong> Because BoardPulse has no user accounts and does not attach direct identity fields to Firebase records, we cannot look up or delete individual Firebase diagnostic/analytics records by person. Retention of those records is governed by the Firebase service and project settings.</li>
+    <li><strong>Firebase diagnostics &amp; analytics:</strong> Because BoardPulse has no user accounts and does not attach direct identity fields to Firebase records, we cannot look up or delete individual Firebase diagnostic/analytics records by person. Per Firebase documentation, Crashlytics begins deletion of crash data after 90 days; optional Analytics data retention is governed by the Firebase/Google Analytics project settings.</li>
   </ul>
 
   <h2>7. Children's Privacy</h2>
